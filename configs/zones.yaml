@@ -1,0 +1,36 @@
+zones:
+  - name: Team_A_Final_Third
+    event_tag: final_third
+    team_scope: Team_A
+    points:
+      - [740, 160]
+      - [1260, 180]
+      - [1270, 620]
+      - [700, 650]
+
+  - name: Team_B_Final_Third
+    event_tag: final_third
+    team_scope: Team_B
+    points:
+      - [20, 170]
+      - [560, 150]
+      - [620, 650]
+      - [10, 640]
+
+  - name: Penalty_Area_Right
+    event_tag: penalty_area
+    team_scope: all
+    points:
+      - [1040, 240]
+      - [1260, 250]
+      - [1260, 560]
+      - [1020, 570]
+
+  - name: Penalty_Area_Left
+    event_tag: penalty_area
+    team_scope: all
+    points:
+      - [20, 240]
+      - [260, 250]
+      - [260, 560]
+      - [20, 570]

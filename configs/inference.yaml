@@ -1,0 +1,43 @@
+project_name: MatchVision AI
+logging_level: INFO
+class_names:
+  - player
+  - goalkeeper
+  - referee
+  - ball
+
+inference:
+  backend: onnx
+  model_path: weights/best_fp32.onnx
+  model_input_size: 640
+  device: cpu
+  conf_thresholds:
+    player: 0.45
+    goalkeeper: 0.40
+    referee: 0.40
+    ball: 0.15
+  iou_threshold: 0.45
+
+tracking:
+  tracker_type: iou
+  iou_match_threshold: 0.35
+  max_missed_frames: 20
+
+team:
+  enabled: true
+  kmeans_k: 2
+  min_crop_height: 24
+
+possession:
+  distance_threshold_px: 90.0
+  stable_frames: 4
+  smoothing_window: 10
+
+rules:
+  cooldown_seconds: 3.0
+  high_latency_ms: 45.0
+  shot_speed_px_per_frame: 45.0
+
+event_store:
+  sqlite_path: outputs/events.db
+  evidence_dir: outputs/evidence

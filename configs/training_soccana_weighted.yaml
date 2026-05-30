@@ -1,0 +1,25 @@
+models:
+  - yolov8n.pt
+  - yolov8s.pt
+
+common:
+  data: configs/soccana_balanced.yaml
+  epochs: 80
+  imgsz: 736
+  batch: 8
+  patience: 20
+  device: "0"
+  allow_cpu_fallback: false
+  workers: 8
+  cache: false
+  project: outputs/training_runs_soccana_weighted
+  # Class order: [Player, Ball, Referee]
+  # Mean-normalized inverse-sqrt style weighting to up-penalize minority classes.
+  class_weights: [0.40, 1.60, 1.20]
+  train_overrides:
+    close_mosaic: 0
+    mixup: 0.1
+    fliplr: 0.5
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4

@@ -1,0 +1,34 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Build and artifacts
+outputs/
+weights/*.pt
+weights/*.onnx
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# Internal tooling metadata
+.agents/
+.codex/
+
+# Large raw dataset files (download with scripts/)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md

@@ -1,0 +1,24 @@
+models:
+  - yolov8s.pt
+
+common:
+  data: configs/soccana_balanced_v2.yaml
+  epochs: 35
+  imgsz: 640
+  batch: 10
+  patience: 8
+  device: "0"
+  allow_cpu_fallback: false
+  workers: 8
+  cache: false
+  fraction: 0.5
+  project: outputs/training_runs_soccana_weighted_v2_quick50
+  # Class order: [Player, Ball, Referee]
+  class_weights: [0.50, 1.80, 1.20]
+  train_overrides:
+    close_mosaic: 10
+    mixup: 0.05
+    fliplr: 0.5
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4
