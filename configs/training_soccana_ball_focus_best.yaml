@@ -1,0 +1,26 @@
+models:
+  - outputs/training_runs_soccana_ball_focus_v1/best/weights/best.pt
+
+common:
+  data: configs/soccana_ball_focus_best.yaml
+  epochs: 10
+  imgsz: 960
+  batch: 8
+  patience: 4
+  device: "0"
+  allow_cpu_fallback: false
+  workers: 4
+  cache: false
+  fraction: 1.0
+  project: outputs/training_runs_soccana_ball_focus_best
+  # Class order: [Player, Ball, Referee]
+  class_weights: [0.45, 2.50, 1.20]
+  train_overrides:
+    save_period: 5
+    mosaic: 0.1
+    close_mosaic: 8
+    mixup: 0.0
+    fliplr: 0.5
+    hsv_h: 0.015
+    hsv_s: 0.7
+    hsv_v: 0.4

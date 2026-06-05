@@ -1,0 +1,31 @@
+{
+  "model_path": "outputs/training_runs_soccana_ball_focus_v2/best/weights/best.pt",
+  "data_yaml": "outputs/runtime_configs/soccana_ball_focus_best.runtime.yaml",
+  "plots_dir": "outputs/evaluation/confusion_matrices/ball_focus_best",
+  "metrics": {
+    "precision": 0.849583750649685,
+    "recall": 0.8011582285377455,
+    "map50": 0.8351667160394837,
+    "map50_95": 0.5154880199774505
+  },
+  "per_class_detailed": {
+    "Player": {
+      "precision": 0.9238797220723977,
+      "recall": 0.9149091499026606,
+      "map50": 0.9512030840029043,
+      "map50_95": 0.6286347324600116
+    },
+    "Ball": {
+      "precision": 0.7606594489531673,
+      "recall": 0.6554660166948701,
+      "map50": 0.6813612923393859,
+      "map50_95": 0.36845187685608954
+    },
+    "Referee": {
+      "precision": 0.8642120809234904,
+      "recall": 0.8330995190157057,
+      "map50": 0.8729357717761608,
+      "map50_95": 0.5493774506162501
+    }
+  }
+}

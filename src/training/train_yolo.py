@@ -31,6 +31,41 @@ except ImportError:  # pragma: no cover - optional dependency in CI/tests
     torch = None
 
 
+def _build_per_class_epoch_logger(target_class_names: set[str]):
+    def _callback(trainer) -> None:
+        validator = getattr(trainer, "validator", None)
+        metrics = getattr(validator, "metrics", None)
+        box = getattr(metrics, "box", None)
+        if box is None or not hasattr(box, "class_result"):
+            return
+
+        raw_names = getattr(trainer, "data", {}).get("names", {})
+        if isinstance(raw_names, dict):
+            class_names = {int(k): str(v) for k, v in raw_names.items()}
+        else:
+            class_names = {idx: str(name) for idx, name in enumerate(raw_names)}
+
+        epoch_idx = int(getattr(trainer, "epoch", 0)) + 1
+        for class_id in sorted(class_names):
+            class_name = class_names[class_id]
+            if class_name.lower() not in target_class_names:
+                continue
+            try:
+                p, r, ap50, _ = box.class_result(class_id)
+            except Exception:
+                continue
+            LOGGER.info(
+                "Epoch %d class=%s P=%.4f R=%.4f mAP50=%.4f",
+                epoch_idx,
+                class_name,
+                float(p),
+                float(r),
+                float(ap50),
+            )
+
+    return _callback
+
+
 def load_training_config(path: Path) -> dict:
     with path.open("r", encoding="utf-8") as handle:
         return yaml.safe_load(handle) or {}
@@ -103,6 +138,7 @@ def train(config: dict) -> None:
     for model_name in models:
         LOGGER.info("Training model=%s data=%s", model_name, runtime_data_yaml)
         model = YOLO(model_name)
+        model.add_callback("on_fit_epoch_end", _build_per_class_epoch_logger({"player", "ball", "referee"}))
         model.train(
             data=str(runtime_data_yaml),
             epochs=epochs,

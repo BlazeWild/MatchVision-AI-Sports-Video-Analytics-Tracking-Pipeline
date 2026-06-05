@@ -1,5 +1,5 @@
 path: data/raw/soccana_v1/V1
-train: train_balanced_v2.txt
+train: train_ball_focus_v2.txt
 val: images/test
 test: images/test
 

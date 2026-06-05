@@ -1,0 +1,43 @@
+{
+  "model_path": "outputs/training_runs_soccana_ball_focus_v2/best/weights/best.pt",
+  "data_yaml": "outputs/runtime_configs/soccana_ball_focus_v2.runtime.yaml",
+  "device": "0",
+  "batch": 8,
+  "split": "test",
+  "metrics": {
+    "map50": 0.8351667160394837,
+    "map50_95": 0.5154880199774505,
+    "precision": 0.849583750649685,
+    "recall": 0.8011582285377455
+  },
+  "per_class_map50_95": {
+    "Player": 0.6286347324600116,
+    "Ball": 0.36845187685608954,
+    "Referee": 0.5493774506162501
+  },
+  "per_class_map50_95_by_id": {
+    "0": 0.6286347324600116,
+    "1": 0.36845187685608954,
+    "2": 0.5493774506162501
+  },
+  "per_class_detailed": {
+    "Player": {
+      "precision": 0.9238797220723977,
+      "recall": 0.9149091499026606,
+      "map50": 0.9512030840029043,
+      "map50_95": 0.6286347324600116
+    },
+    "Ball": {
+      "precision": 0.7606594489531673,
+      "recall": 0.6554660166948701,
+      "map50": 0.6813612923393859,
+      "map50_95": 0.36845187685608954
+    },
+    "Referee": {
+      "precision": 0.8642120809234904,
+      "recall": 0.8330995190157057,
+      "map50": 0.8729357717761608,
+      "map50_95": 0.5493774506162501
+    }
+  }
+}

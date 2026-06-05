@@ -4,18 +4,23 @@ from __future__ import annotations
 
 import logging
 import os
+import shutil
+import uuid
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import cv2
 import numpy as np
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from src.common.logging_utils import configure_logging
 from src.common.schemas import EventRecord
 from src.common.settings import load_app_config
 from src.pipeline.engine import MatchVisionEngine
+from src.pipeline.video_processor import process_video_file
 
 LOGGER = logging.getLogger(__name__)
 
@@ -33,7 +38,11 @@ class HealthResponse(BaseModel):
     event_db: str
 
 
+ARTIFACTS_DIR = Path("outputs").resolve()
+ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+
 app = FastAPI(title="MatchVision AI API", version="1.0.0")
+app.mount("/artifacts", StaticFiles(directory=str(ARTIFACTS_DIR)), name="artifacts")
 
 
 @app.on_event("startup")
@@ -122,4 +131,42 @@ async def process_frame(file: UploadFile = File(...)):
         "timings": result["timings"],
         "fps": result["fps"],
         "possession": result["possession"].percentages,
+    }
+
+
+@app.post("/pipeline/process-video")
+async def process_video(
+    file: UploadFile = File(...),
+    max_frames: int = Query(default=0, ge=0),
+    simulate_realtime: bool = Query(default=False),
+):
+    suffix = Path(file.filename or "upload.mp4").suffix or ".mp4"
+    upload_dir = ARTIFACTS_DIR / "uploads"
+    output_dir = ARTIFACTS_DIR / "processed_videos"
+    upload_dir.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    run_id = uuid.uuid4().hex
+    input_path = upload_dir / f"{run_id}{suffix}"
+    output_path = output_dir / f"{run_id}_annotated.mp4"
+
+    with input_path.open("wb") as handle:
+        shutil.copyfileobj(file.file, handle)
+
+    try:
+        summary = process_video_file(
+            engine=app.state.engine,
+            source=str(input_path),
+            output_path=output_path,
+            max_frames=max_frames,
+            simulate_realtime=simulate_realtime,
+        )
+    except RuntimeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+    relative_output = output_path.relative_to(ARTIFACTS_DIR).as_posix()
+    return {
+        **summary,
+        "input_path": str(input_path),
+        "output_video_url": f"/artifacts/{relative_output}",
     }

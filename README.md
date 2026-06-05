@@ -65,17 +65,23 @@ data/raw/soccana_v1/V1
 
 ## 1) Data Conversion and Validation
 
-Convert SoccerNet-style annotations to YOLO format:
+The downloaded Soccana dataset is already in YOLO format at `data/raw/soccana_v1/V1`; you do not need to run the SoccerNet converter for it. Validate the included labels with:
+
+```bash
+python -m src.data.validate_dataset --dataset-dir data/raw/soccana_v1/V1
+```
+
+Only use the converter when you have your own video plus SoccerNet-style CSV/TXT annotations. Replace these placeholder paths with files that exist locally:
 
 ```bash
 python -m src.data.convert_soccernet_to_yolo \
-  --video data/raw/sample_match.mp4 \
-  --annotations data/raw/sample_match_annotations.csv \
+  --video path/to/match.mp4 \
+  --annotations path/to/match_annotations.csv \
   --output-dir data/processed/soccernet \
   --extract-frames
 ```
 
-Validate labels:
+Then validate the converted labels:
 
 ```bash
 python -m src.data.validate_dataset --dataset-dir data/processed/soccernet

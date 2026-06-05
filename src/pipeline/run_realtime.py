@@ -11,6 +11,7 @@ import cv2
 from src.common.logging_utils import configure_logging
 from src.common.settings import load_app_config
 from src.pipeline.engine import MatchVisionEngine
+from src.pipeline.video_processor import process_video_file
 
 LOGGER = logging.getLogger(__name__)
 
@@ -27,6 +28,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--display", action="store_true", help="Render live OpenCV window")
     parser.add_argument("--save-output", default="", help="Optional output video path")
     parser.add_argument("--max-frames", type=int, default=0, help="Optional max frame count for batch runs")
+    parser.add_argument("--simulate-realtime", action="store_true", help="Throttle file sources to source FPS")
     return parser
 
 
@@ -37,6 +39,17 @@ def main() -> None:
 
     engine = MatchVisionEngine(app_config=config, zones_path=args.zones)
     source = _parse_source(args.source)
+
+    if args.save_output and not args.display:
+        summary = process_video_file(
+            engine=engine,
+            source=source,
+            output_path=args.save_output,
+            max_frames=args.max_frames,
+            simulate_realtime=args.simulate_realtime,
+        )
+        LOGGER.info("Processing complete summary=%s", summary)
+        return
 
     cap = cv2.VideoCapture(source)
     if not cap.isOpened():
@@ -60,12 +73,9 @@ def main() -> None:
 
         if writer is None and args.save_output:
             h, w = annotated.shape[:2]
-            writer = cv2.VideoWriter(
-                args.save_output,
-                cv2.VideoWriter_fourcc(*"mp4v"),
-                25.0,
-                (w, h),
-            )
+            source_fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0)
+            output_fps = source_fps if source_fps > 1.0 else 25.0
+            writer = cv2.VideoWriter(args.save_output, cv2.VideoWriter_fourcc(*"mp4v"), output_fps, (w, h))
 
         if writer is not None:
             writer.write(annotated)

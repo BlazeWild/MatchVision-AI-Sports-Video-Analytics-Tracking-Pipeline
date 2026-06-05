@@ -29,7 +29,8 @@ def validate(dataset_dir: Path) -> dict[str, int]:
     stats = Counter()
 
     for image_file in image_files:
-        label_file = labels_dir / f"{image_file.stem}.txt"
+        relative_label = image_file.relative_to(images_dir).with_suffix(".txt")
+        label_file = labels_dir / relative_label
         if not label_file.exists():
             stats["missing_label_file"] += 1
             continue

@@ -80,6 +80,8 @@ class MatchVisionEngine:
                 model_path=str(model_path),
                 conf_thresholds=self.config.inference.conf_thresholds,
                 device=self.config.inference.device,
+                input_size=self.config.inference.model_input_size,
+                iou_threshold=self.config.inference.iou_threshold,
             )
 
         LOGGER.warning("Unknown backend=%s. Falling back to mock detector.", backend)

@@ -15,6 +15,14 @@ from src.common.logging_utils import configure_logging
 LOGGER = logging.getLogger(__name__)
 
 
+def _require_existing_file(path: Path, description: str) -> None:
+    if not path.is_file():
+        raise FileNotFoundError(
+            f"{description} not found: {path}. "
+            "Pass a real file path; the README sample names are placeholders."
+        )
+
+
 def parse_class_map(raw: str) -> dict[str, int]:
     mapping: dict[str, int] = {}
     for item in raw.split(","):
@@ -53,6 +61,9 @@ def convert(
     class_map: dict[str, int],
     extract_frames: bool,
 ) -> None:
+    _require_existing_file(video_path, "Video file")
+    _require_existing_file(annotation_file, "Annotation file")
+
     output_images = output_dir / "images"
     output_labels = output_dir / "labels"
     output_images.mkdir(parents=True, exist_ok=True)
