@@ -1,34 +1,69 @@
+# Python and local environments
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 *.pyd
 .Python
 .pytest_cache/
 .venv/
 venv/
 .env
+.env.*
 
-# Build and artifacts
-outputs/
-weights/*.pt
-weights/*.onnx
-runs/
-*.pt
-*.onnx
-*.engine
-
-# Jupyter
-.ipynb_checkpoints/
-
-# IDE
+# IDE and local agent metadata
 .vscode/
 .idea/
-
-# Internal tooling metadata
 .agents/
 .codex/
 
-# Large raw dataset files (download with scripts/)
+# Video/media inputs are local and must not be committed
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.m4v
+
+# Raw/downloaded datasets
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/README.md
+data/processed/
+data/samples/
+data/external_test/
+
+# Generated runtime artifacts and caches
+outputs/pitch_registration/
+outputs/runtime_configs/
+outputs/logs/
+outputs/evidence/
+outputs/predictions/
+outputs/benchmark_results/
+outputs/test_clip/
+outputs/full_video/
+outputs/.mplconfig/
+outputs/.ultralytics/
+runs/
+
+# Ignore training runs except the retained active YOLO checkpoint
+outputs/training_runs*/
+!outputs/training_runs_soccana_ball_focus_v2/
+outputs/training_runs_soccana_ball_focus_v2/*
+!outputs/training_runs_soccana_ball_focus_v2/best/
+outputs/training_runs_soccana_ball_focus_v2/best/*
+!outputs/training_runs_soccana_ball_focus_v2/best/weights/
+outputs/training_runs_soccana_ball_focus_v2/best/weights/*
+!outputs/training_runs_soccana_ball_focus_v2/best/weights/best.pt
+
+# Generic model exports; the active model exception above remains tracked
+weights/
+*.onnx
+*.engine
+
+# PnLCalib weights exceed GitHub's normal per-file limit.
+# Download/place them locally as documented in README.md.
+external/pnlcalib/weights/
+
+# Notebook and OS noise
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

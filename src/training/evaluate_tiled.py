@@ -459,7 +459,7 @@ def evaluate_tiled(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate YOLO with tiled inference")
     parser.add_argument("--model", required=True, help="Path to .pt weights")
-    parser.add_argument("--data", default="configs/soccana_ball_focus_v2.yaml", help="Dataset YAML")
+    parser.add_argument("--data", default="configs/soccana_ball_focus_best.yaml", help="Dataset YAML")
     parser.add_argument("--split", default="test", choices=["train", "val", "test"], help="Split to evaluate")
     parser.add_argument("--imgsz", type=int, default=960, help="YOLO inference image size")
     parser.add_argument("--tile-size", type=int, default=640, help="Tile size in source-image pixels")

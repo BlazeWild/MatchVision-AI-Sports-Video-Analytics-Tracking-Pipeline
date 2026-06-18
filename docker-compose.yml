@@ -1,15 +1,4 @@
-version: "3.9"
-
 services:
-  api:
-    build: .
-    container_name: matchvision-api
-    ports:
-      - "8000:8000"
-    volumes:
-      - .:/app
-    command: uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
-
   dashboard:
     build: .
     container_name: matchvision-dashboard
@@ -17,6 +6,4 @@ services:
       - "8501:8501"
     volumes:
       - .:/app
-    command: streamlit run src/dashboard/app.py --server.address 0.0.0.0 --server.port 8501
-    depends_on:
-      - api
+    command: streamlit run src/dashboard/pitch_tracking_app.py --server.address 0.0.0.0 --server.port 8501

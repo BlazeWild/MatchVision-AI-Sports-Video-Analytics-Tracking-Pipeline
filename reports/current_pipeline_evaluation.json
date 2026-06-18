@@ -1,0 +1,56 @@
+{
+  "cache": {
+    "video": "data/video2.mp4",
+    "start_frame": 5000,
+    "end_frame": 7999,
+    "frames": 3000,
+    "source_resolution": [
+      1920,
+      1080
+    ],
+    "detector_imgsz": 960,
+    "weights": "outputs/training_runs_soccana_ball_focus_v2/best/weights/best.pt"
+  },
+  "detection_and_mapping": {
+    "detections": 69278,
+    "labels": {
+      "ball": 160,
+      "player": 64868,
+      "referee": 4250
+    },
+    "mapped": 68964,
+    "mapping_coverage": 0.9955,
+    "mean_detections_per_frame": 23.093
+  },
+  "calibration": {
+    "frames_with_line_error": 3000,
+    "line_error_median_px": 7.426,
+    "line_error_p95_px": 13.075,
+    "line_error_max_px": 25.745,
+    "frames_over_threshold": 7,
+    "threshold_px": 18.0,
+    "homography_sources": {
+      "flow_guarded_line_rejected": 2836,
+      "pnlcalib_raw_line_rejected": 97,
+      "flow_guarded_line_snap": 54,
+      "flow_rejected_prev_H_line_rejected": 7,
+      "pnlcalib_rejected_fallback_line_rejected": 2,
+      "flow_rejected_prev_H_line_snap": 2,
+      "pnlcalib_raw_ecc_rejected": 1,
+      "pnlcalib_raw_line_snap": 1
+    }
+  },
+  "tracking_diagnostics": {
+    "unique_track_ids": 104,
+    "mixed_player_referee_tracks": 15,
+    "gap_events": 247,
+    "gap_frames_median": 1.0,
+    "gap_frames_max": 28,
+    "note": "Continuity proxies only; HOTA/MOTA/IDF1 require ground-truth track IDs."
+  },
+  "runtime": {
+    "yolo_latency_median_ms": 20.94,
+    "yolo_latency_p95_ms": 22.68,
+    "cache_build_seconds": 1373.65
+  }
+}

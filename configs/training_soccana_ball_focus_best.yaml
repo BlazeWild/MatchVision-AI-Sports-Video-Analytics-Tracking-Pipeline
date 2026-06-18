@@ -1,5 +1,5 @@
 models:
-  - outputs/training_runs_soccana_ball_focus_v1/best/weights/best.pt
+  - outputs/training_runs_soccana_ball_focus_v2/best/weights/best.pt
 
 common:
   data: configs/soccana_ball_focus_best.yaml

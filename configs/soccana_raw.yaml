@@ -1,9 +1,0 @@
-path: data/raw/soccana_v1/V1
-train: images/train
-val: images/test
-test: images/test
-
-names:
-  0: Player
-  1: Ball
-  2: Referee
