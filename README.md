@@ -350,3 +350,7 @@ The dashboard is exposed on port `8501`.
 ## Output policy
 
 Generated caches, previews, local videos, runtime configuration files, calibration keyframes, and temporary evaluation products are ignored by Git. The repository keeps source code, documentation images, compact evaluation reports, and the active YOLO checkpoint.
+
+## License
+
+MatchVision AI is released under the [MIT License](LICENSE). Vendored PnLCalib code remains subject to its own upstream license in `external/pnlcalib/LICENSE`.
